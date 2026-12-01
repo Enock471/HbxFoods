@@ -1,10 +1,7 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { Reveal } from "@/components/home/Reveal";
 import { AboutSectionImage } from "@/components/about/AboutSectionImage";
 import { FarmLineGlassRegister } from "@/components/about/FarmLineGlassRegister";
-import { QuoteBriefForm } from "@/components/about/QuoteBriefForm";
-import { QuoteBriefFormLoader } from "@/components/about/QuoteBriefFormLoader";
 import { StewardshipSection } from "@/components/about/StewardshipSection";
 import { aboutImageSources } from "@/data/about-images";
 import {
@@ -13,7 +10,6 @@ import {
   krPartnershipCopy,
   krSupplyChain,
 } from "@/data/about";
-import { quoteInboxEmail } from "@/lib/enquiry";
 import { routes } from "@/lib/routes";
 
 export function AboutPrologue() {
@@ -170,45 +166,32 @@ export function AboutPrologue() {
             </div>
           </section>
 
-          <section
-            aria-labelledby="quote-brief-heading"
-            id="quote-brief"
-            className="scroll-mt-24 py-16 md:py-20"
-          >
+          <section aria-labelledby="about-quote-heading" className="py-16 md:py-20">
             <Reveal>
-              <div className="max-w-2xl">
-                <p className="font-sans text-xs font-semibold uppercase tracking-[0.32em] text-gold">
-                  Quote brief
-                </p>
-                <h2
-                  id="quote-brief-heading"
-                  className="mt-2 font-serif text-3xl tracking-tight text-ink md:text-4xl"
+              <div className="flex flex-col gap-6 border border-gold/35 bg-canvas-muted px-6 py-8 md:flex-row md:items-center md:justify-between md:px-10 md:py-10">
+                <div className="max-w-xl">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.32em] text-gold">
+                    Quote brief
+                  </p>
+                  <h2
+                    id="about-quote-heading"
+                    className="mt-2 font-serif text-3xl tracking-tight text-ink md:text-4xl"
+                  >
+                    Ready to name the lot?
+                  </h2>
+                  <p className="mt-3 font-sans text-base leading-relaxed text-ink-muted">
+                    Send product, quantity, and destination. We reply in
+                    writing with grade, lead time, and export paperwork.
+                  </p>
+                </div>
+                <Link
+                  href={routes.quoteBrief}
+                  className="inline-flex shrink-0 items-center justify-center rounded-sm bg-gold px-8 py-3.5 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
-                  Attach your numbers in writing
-                </h2>
-                <p className="mt-3 font-sans text-base leading-relaxed text-ink-muted">
-                  The structured enquiry lives here. One click sends the brief to{" "}
-                  {quoteInboxEmail} — the same destination as the
-                  home page{" "}
-                  <span className="whitespace-nowrap">Get a Quote</span> button.
-                </p>
+                  Send a quote brief
+                </Link>
               </div>
             </Reveal>
-            <Reveal delay={0.1}>
-              <Suspense fallback={<QuoteBriefForm className="mt-10" />}>
-                <QuoteBriefFormLoader className="mt-10" />
-              </Suspense>
-            </Reveal>
-            <p className="mt-6 font-sans text-sm text-ink-muted">
-              Prefer a lighter touch?{" "}
-              <Link
-                href={routes.contact}
-                className="font-medium text-gold-dark underline-offset-2 hover:text-gold hover:underline"
-              >
-                Open the contact desk
-              </Link>{" "}
-              for email, WhatsApp, and direct lines.
-            </p>
           </section>
         </div>
       </div>

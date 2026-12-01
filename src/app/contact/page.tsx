@@ -4,9 +4,9 @@ import { ContactDesk } from "@/components/contact/ContactDesk";
 import { ContactDeskLoader } from "@/components/contact/ContactDeskLoader";
 
 export const metadata: Metadata = {
-  title: "Open an enquiry",
+  title: "Send a quote brief",
   description:
-    "Contact HBX Foods for wholesale spices, blends, and grains. Email, WhatsApp, or message with product, form, volume, and destination.",
+    "Request a written quote from HBX Foods for wholesale spices, seeds, flours, and grains. Send product, quantity, and destination — or reach the desk by email or WhatsApp.",
 };
 
 export default function ContactPage() {

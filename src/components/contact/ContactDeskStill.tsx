@@ -27,7 +27,7 @@ export function ContactDeskStill({ className }: ContactDeskStillProps) {
   return (
     <div
       className={cn(
-        "clip-arch relative aspect-4/5 w-full max-w-[17rem] overflow-hidden bg-ink sm:max-w-none",
+        "clip-arch relative aspect-4/5 overflow-hidden bg-ink",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function ContactDeskStill({ className }: ContactDeskStillProps) {
         src={deskImageSrc}
         alt="Spice samples and grading at the export desk"
         fill
-        sizes="(max-width: 1024px) 17rem, 22vw"
+        sizes="8rem"
         className="object-cover"
         onError={() => setFailed(true)}
       />

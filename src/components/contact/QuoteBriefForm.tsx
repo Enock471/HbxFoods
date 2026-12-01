@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { getCategoryLotBook } from "@/data/category-lots";
 import {
   getCategoryBySlug,
@@ -29,6 +29,11 @@ const emptyFields: QuoteBriefFields = {
   destination: "",
   notes: "",
 };
+
+function firstLotId(categorySlug: string): string {
+  if (!categorySlug) return "";
+  return getCategoryLotBook(categorySlug).lots[0]?.id ?? "";
+}
 
 const requiredKeys: (keyof QuoteBriefFields)[] = [
   "fullName",
@@ -59,9 +64,13 @@ export function QuoteBriefForm({
   className,
   initialCategorySlug,
 }: QuoteBriefFormProps) {
+  const startSlug =
+    initialCategorySlug && getCategoryBySlug(initialCategorySlug)
+      ? initialCategorySlug
+      : "";
   const [fields, setFields] = useState<QuoteBriefFields>(emptyFields);
-  const [categorySlug, setCategorySlug] = useState("");
-  const [lotId, setLotId] = useState("");
+  const [categorySlug, setCategorySlug] = useState(startSlug);
+  const [lotId, setLotId] = useState(() => firstLotId(startSlug));
   const [productSpecific, setProductSpecific] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [botcheck, setBotcheck] = useState("");
@@ -78,21 +87,12 @@ export function QuoteBriefForm({
     return book.lots;
   }, [categorySlug]);
 
-  useEffect(() => {
-    if (initialCategorySlug && getCategoryBySlug(initialCategorySlug)) {
-      setCategorySlug(initialCategorySlug);
-    }
-  }, [initialCategorySlug]);
-
-  useEffect(() => {
-    if (!categorySlug) {
-      setLotId("");
-      return;
-    }
-    const book = getCategoryLotBook(categorySlug);
-    setLotId(book.lots[0]?.id ?? "");
+  function chooseCategory(slug: string) {
+    setCategorySlug(slug);
+    setLotId(firstLotId(slug));
     setProductSpecific("");
-  }, [categorySlug]);
+    setError(null);
+  }
 
   const filledCount = useMemo(
     () =>
@@ -309,7 +309,7 @@ export function QuoteBriefForm({
               required
               className={selectLine}
               value={categorySlug}
-              onChange={(e) => setCategorySlug(e.target.value)}
+              onChange={(e) => chooseCategory(e.target.value)}
             >
               <option value="">Choose a chapter…</option>
               {productCategories.map((c) => (
@@ -440,7 +440,7 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <label className="block">
+    <label htmlFor={htmlFor} className="block">
       <span className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink-muted">
         {label}
         {required ? (

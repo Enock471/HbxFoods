@@ -15,7 +15,7 @@ export function ContactImagePlaceholder({
   return (
     <div
       className={cn(
-        "clip-arch flex aspect-4/5 w-full max-w-[17rem] flex-col items-center justify-center gap-2 border border-dashed border-gold/45 bg-canvas-muted px-4 py-8 text-center sm:max-w-none",
+        "clip-arch flex aspect-4/5 flex-col items-center justify-center gap-2 border border-dashed border-gold/45 bg-canvas-muted px-4 py-8 text-center",
         className,
       )}
     >
