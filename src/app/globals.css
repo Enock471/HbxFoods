@@ -1,26 +1,85 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #f8f5f0;
+  --ivory-muted: #efeae2;
+  --forest: #233b24;
+  --forest-rich: #154726;
+  --forest-soft: #3d5644;
+  --forest-muted: #6a7f6c;
+  --gold: #a87a35;
+  --gold-dark: #8c6429;
+  --gold-light: #c6a15a;
+  --line: rgb(35 59 36 / 0.14);
+  --shadow-menu: 0 24px 48px -12px rgb(35 59 36 / 0.14);
+  --header-height: 4rem;
+  --background: var(--ivory);
+  --foreground: var(--forest);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 4.5rem;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-canvas: var(--ivory);
+  --color-canvas-muted: var(--ivory-muted);
+  --color-ink: var(--forest);
+  --color-forest-rich: var(--forest-rich);
+  --color-ink-soft: var(--forest-soft);
+  --color-ink-muted: var(--forest-muted);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-light: var(--gold-light);
+  --color-line: var(--line);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-canvas font-sans text-ink;
+}
+
+.hero-frame {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.clip-arch {
+  clip-path: polygon(
+    0% 100%,
+    0% 42%,
+    1% 34%,
+    4% 24%,
+    9% 16%,
+    16% 9%,
+    25% 4%,
+    37% 1%,
+    50% 0%,
+    63% 1%,
+    75% 4%,
+    84% 9%,
+    91% 16%,
+    96% 24%,
+    99% 34%,
+    100% 42%,
+    100% 100%
+  );
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
