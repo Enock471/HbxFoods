@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · HBX Foods",
   },
   description:
-    "Premium spices and curated blends — sourcing, craft, and flavor for discerning kitchens.",
+    "B2B spices, seeds, and grains from India — export-grade lots, documentation, and wholesale supply for distributors and food businesses.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

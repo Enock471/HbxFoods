@@ -41,8 +41,13 @@
   --font-sans: var(--font-sans);
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
-  @apply bg-canvas font-sans text-ink;
+  @apply min-w-0 bg-canvas font-sans text-ink;
+  overflow-x: clip;
 }
 
 .hero-frame {
@@ -83,3 +88,11 @@ body {
   white-space: nowrap;
   border-width: 0;
 }
+
+.export-lane-map .export-lane-map-surface {
+  height: 100%;
+  width: 100%;
+  min-height: inherit;
+  background: var(--forest-rich);
+}
+

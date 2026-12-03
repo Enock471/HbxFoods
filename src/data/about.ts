@@ -8,7 +8,7 @@ export const krSupplyChain = {
 export const aboutPrologue = {
   kicker: "Prologue",
   chapter: "00",
-  headline: "From farm to your door step — not your pantry.",
+  headline: "From farm to your doorstep — not your pantry.",
   aside:
     "HBX works business-to-business only. We source, grade, and pack in India; trusted partners move the freight when your lane runs through the Americas, UK, or UAE.",
 } as const;

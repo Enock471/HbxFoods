@@ -87,19 +87,22 @@ export function CalledByName() {
               id="called-by-name-heading"
               className="mt-3 max-w-xl text-balance font-serif text-3xl tracking-tight text-ink md:text-5xl"
             >
-              The spices kitchens already have a word for
+              The lines buyers ask for by name
             </h2>
           </Reveal>
           <Reveal delay={0.08}>
             <p className="max-w-md font-sans text-base leading-relaxed text-ink-muted md:text-lg">
-              Buyers rarely start with a catalogue. They start with a name —
-              turmeric, cumin, cardamom — and the form they cook with.
+              Importers rarely start with a catalogue. They start with a name —
+              turmeric, cumin, cardamom — and the form they need supplied.
             </p>
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="mt-10 lg:hidden">
-          <StaplePreviewCard active={active} />
+        <Reveal delay={0.1} className="mt-8 lg:hidden">
+          <StaplePreviewCard
+            active={active}
+            className="mx-auto max-w-[11.5rem] sm:max-w-[13rem]"
+          />
           <p className="mt-4 font-serif text-sm italic text-ink-muted">
             {active.latin}
           </p>

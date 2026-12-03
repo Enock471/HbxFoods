@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/home/Reveal";
 import { AboutSectionImage } from "@/components/about/AboutSectionImage";
 import { FarmLineGlassRegister } from "@/components/about/FarmLineGlassRegister";
+import { ExportLaneMap } from "@/components/about/ExportLaneMap";
 import { StewardshipSection } from "@/components/about/StewardshipSection";
 import { aboutImageSources } from "@/data/about-images";
 import {
@@ -25,7 +26,7 @@ export function AboutPrologue() {
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 md:flex-row md:items-end md:justify-between md:gap-8 md:px-8 md:py-7">
           <div className="flex items-end gap-4">
             <span
-              className="hidden font-serif text-5xl leading-none text-gold/30 sm:inline"
+              className="hidden font-serif text-5xl leading-none text-gold/30 [font-variant-numeric:lining-nums] sm:inline"
               aria-hidden
             >
               {aboutPrologue.chapter}
@@ -48,7 +49,7 @@ export function AboutPrologue() {
         </div>
       </header>
 
-      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
+      <div className="relative mx-auto min-w-0 max-w-6xl px-5 md:px-8">
         <div
           aria-hidden
           className="pointer-events-none absolute bottom-0 left-5 top-0 hidden w-px bg-gold/30 md:left-8 md:block"
@@ -69,7 +70,7 @@ export function AboutPrologue() {
                     id="farm-line-heading"
                     className="mt-2 font-serif text-3xl tracking-tight text-ink md:text-4xl"
                   >
-                    From farm to your door step, visible at every station
+                    From farm to your doorstep, visible at every station
                   </h2>
                   <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-ink-muted">
                     HBX does not dump bulk into anonymous wholesale pools. We
@@ -193,6 +194,8 @@ export function AboutPrologue() {
               </div>
             </Reveal>
           </section>
+
+          <ExportLaneMap />
         </div>
       </div>
     </main>

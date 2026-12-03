@@ -58,7 +58,7 @@ export function ContactDesk({ categorySlug, categoryLabel }: ContactDeskProps) {
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 md:flex-row md:items-end md:justify-between md:gap-8 md:px-8 md:py-7">
           <div className="flex items-end gap-4">
             <span
-              className="hidden font-serif text-5xl leading-none text-gold/30 sm:inline"
+              className="hidden font-serif text-5xl leading-none text-gold/30 [font-variant-numeric:lining-nums] sm:inline"
               aria-hidden
             >
               08
@@ -90,7 +90,7 @@ export function ContactDesk({ categorySlug, categoryLabel }: ContactDeskProps) {
           />
         ) : null}
 
-        <div className="grid gap-12 py-10 md:py-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="grid min-w-0 gap-10 py-8 sm:py-10 md:py-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-14">
           <section
             id="quote-brief"
             aria-labelledby="quote-brief-heading"

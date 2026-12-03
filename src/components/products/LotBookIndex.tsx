@@ -26,12 +26,12 @@ export function LotBookIndex() {
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.32em] text-gold">
               The lot book
             </p>
-            <h2 className="mt-3 max-w-2xl font-serif text-4xl tracking-tight text-ink md:text-6xl">
-              Seven ways we sort the trade
+            <h2 className="mt-3 max-w-2xl font-serif text-3xl tracking-tight text-ink sm:text-4xl md:text-6xl">
+              Seven export chapters
             </h2>
             <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-ink-muted md:text-lg">
-              Scroll the chapters. Each category opens as a folio — lots, forms,
-              and the photographs that belong to that line.
+              Browse by category. Each chapter opens as a folio — named lots,
+              available forms, and photographs for that line.
             </p>
           </Reveal>
         </div>
@@ -58,7 +58,7 @@ export function LotBookIndex() {
                 chapterIndex % 2 === 1 ? "bg-canvas-muted" : "bg-canvas",
               )}
             >
-              <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] md:items-center md:gap-16 md:px-8 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:gap-10 sm:py-16 md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] md:items-center md:gap-16 md:px-8 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
                 <Reveal delay={isFirst ? 0 : 0.05}>
                   <Link
                     href={routes.productCategory(category.slug)}
@@ -75,7 +75,7 @@ export function LotBookIndex() {
                     </div>
                     <h3
                       id={`chapter-${category.slug}`}
-                      className="mt-6 font-serif text-4xl tracking-tight text-ink transition-colors group-hover:text-forest-rich md:text-5xl"
+                      className="mt-6 font-serif text-3xl tracking-tight text-ink transition-colors group-hover:text-forest-rich sm:text-4xl md:text-5xl"
                     >
                       {category.label}
                     </h3>
@@ -96,13 +96,13 @@ export function LotBookIndex() {
                     tabIndex={-1}
                     aria-hidden
                   >
-                    <div className="clip-arch relative aspect-[4/5] overflow-hidden bg-ink ring-1 ring-line transition-shadow duration-300 group-hover:ring-gold/50">
+                    <div className="clip-arch relative mx-auto aspect-[3/4] w-full max-w-[11.5rem] overflow-hidden bg-ink ring-1 ring-line transition-shadow duration-300 group-hover:ring-gold/50 sm:max-w-[13rem] md:mx-0 md:max-w-none md:aspect-[4/5]">
                       <CategoryMedia
                         slug={category.slug}
                         role="cover"
                         fallbackSrc={heroFallback}
                         alt=""
-                        sizes="(min-width: 768px) 40vw, 90vw"
+                        sizes="(min-width: 768px) 40vw, (min-width: 640px) 16rem, 11.5rem"
                         className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                         priority={isFirst}
                       />
@@ -121,14 +121,18 @@ export function LotBookIndex() {
             Need a line list or certificate bundle?
           </p>
           <p className="mt-3 max-w-lg font-sans text-sm leading-relaxed text-canvas/85 md:text-base">
-            Write to{" "}
+            Use the{" "}
+            <Link href={routes.contact} className="text-gold-light underline-offset-2 hover:underline">
+              quote brief
+            </Link>{" "}
+            or write to{" "}
             <a
               href={`mailto:${contactInfo.emails[1]}`}
               className="text-gold-light underline-offset-2 hover:underline"
             >
               {contactInfo.emails[1]}
             </a>{" "}
-            with category, form, and destination port.
+            with category, form, volume, and destination.
           </p>
           <Link
             href={routes.contact}

@@ -33,7 +33,7 @@ function LotRegisterThumb({
   return (
     <span
       className={cn(
-        "clip-arch relative block h-[5.25rem] w-[4.75rem] shrink-0 overflow-hidden bg-ink ring-1 transition-colors sm:h-24 sm:w-[5.5rem]",
+        "clip-arch relative block h-[4.25rem] w-[3.75rem] shrink-0 overflow-hidden bg-ink ring-1 transition-colors sm:h-24 sm:w-[5.5rem]",
         selected ? "ring-gold" : "ring-line",
       )}
     >
@@ -69,11 +69,11 @@ export function CategoryFolio({ category, chapterNumeral }: CategoryFolioProps) 
     heroSlides[Math.max(categoryIndex, 0) % heroSlides.length]?.src ??
     heroSlides[0].src;
 
-  const enquiryHref = `${routes.contact}?category=${encodeURIComponent(category.slug)}`;
+  const enquiryHref = `${routes.contact}?category=${encodeURIComponent(category.slug)}#quote-brief`;
 
   return (
     <main className="flex-1 bg-canvas">
-      <section className="hero-frame relative isolate min-h-[min(70vh,40rem)] overflow-hidden bg-ink">
+      <section className="relative isolate min-h-[min(48vh,22rem)] overflow-hidden bg-ink sm:min-h-[min(58vh,32rem)] lg:min-h-[min(70vh,40rem)]">
         <CategoryMedia
           slug={category.slug}
           role="cover"
@@ -91,7 +91,7 @@ export function CategoryFolio({ category, chapterNumeral }: CategoryFolioProps) 
               "linear-gradient(to right, color-mix(in srgb, var(--forest) 72%, transparent) 0%, color-mix(in srgb, var(--forest) 44%, transparent) 26%, color-mix(in srgb, var(--forest) 14%, transparent) 44%, transparent 60%), linear-gradient(to top, color-mix(in srgb, var(--forest-rich) 48%, transparent) 0%, transparent 42%)",
           }}
         />
-        <div className="relative z-10 mx-auto flex h-full min-h-[min(70vh,40rem)] max-w-6xl flex-col justify-end px-5 pb-14 pt-[var(--header-height)] md:px-8 md:pb-16">
+        <div className="relative z-10 mx-auto flex h-full min-h-[inherit] max-w-6xl flex-col justify-end px-5 pb-10 pt-[var(--header-height)] md:px-8 md:pb-16">
           <Reveal>
             <Link
               href={routes.products}
@@ -102,7 +102,7 @@ export function CategoryFolio({ category, chapterNumeral }: CategoryFolioProps) 
             <p className="mt-6 font-sans text-xs font-semibold uppercase tracking-[0.32em] text-gold-light">
               Chapter {chapterNumeral}
             </p>
-            <h1 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight text-canvas md:text-6xl">
+            <h1 className="mt-3 max-w-3xl font-serif text-3xl tracking-tight text-canvas sm:text-4xl md:text-6xl">
               {category.label}
             </h1>
             <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-canvas/90 md:text-lg">
@@ -119,12 +119,12 @@ export function CategoryFolio({ category, chapterNumeral }: CategoryFolioProps) 
         aria-labelledby="folio-register-heading"
         className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24"
       >
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.8fr)] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.8fr)] lg:gap-16">
           <Reveal
             delay={0.08}
             className="order-1 lg:sticky lg:top-28 lg:order-2 lg:self-start"
           >
-            <div className="clip-arch relative aspect-[4/5] overflow-hidden bg-ink ring-1 ring-gold/35">
+            <div className="clip-arch relative mx-auto aspect-[3/4] w-full max-w-[11.5rem] overflow-hidden bg-ink ring-1 ring-gold/35 sm:max-w-[13rem] md:max-w-xs lg:mx-0 lg:max-w-none lg:aspect-[4/5]">
               {book.lots.map((lot) => (
                 <div
                   key={lot.id}
@@ -138,7 +138,7 @@ export function CategoryFolio({ category, chapterNumeral }: CategoryFolioProps) 
                     lotId={lot.id}
                     fallbackSrc={heroFallback}
                     alt=""
-                    sizes="(min-width: 1024px) 34vw, 90vw"
+                    sizes="(min-width: 1024px) 34vw, (min-width: 640px) 20rem, 11.5rem"
                     className="object-cover object-center"
                   />
                 </div>
@@ -164,11 +164,11 @@ export function CategoryFolio({ category, chapterNumeral }: CategoryFolioProps) 
               ) : null}
             </div>
             <p className="mt-4 font-serif text-sm italic text-ink-muted">
-              {activeLot?.latin ?? "Hover a lot in the register."}
+              {activeLot?.latin ?? "Select a lot in the register."}
             </p>
           </Reveal>
 
-          <div className="order-2 lg:order-1">
+          <div className="order-2 min-w-0 lg:order-1">
             <Reveal>
               <h2
                 id="folio-register-heading"
@@ -177,9 +177,14 @@ export function CategoryFolio({ category, chapterNumeral }: CategoryFolioProps) 
                 The register
               </h2>
               <p className="mt-3 max-w-lg font-sans text-sm leading-relaxed text-ink-muted md:text-base">
-                Hover or focus a row — the arch on the right shows that same lot’s
-                photograph, name, and note. Thumbnails on the left are a quick
-                index.
+                <span className="lg:hidden">
+                  Tap a row — the lot photograph above updates. Each line lists
+                  forms and grading notes for export buyers.
+                </span>
+                <span className="hidden lg:inline">
+                  Hover or focus a row — the arch shows that lot’s photograph,
+                  name, and note. Thumbnails are a quick index.
+                </span>
               </p>
             </Reveal>
 
@@ -209,7 +214,7 @@ export function CategoryFolio({ category, chapterNumeral }: CategoryFolioProps) 
                         <span className="font-sans text-xs font-semibold tracking-[0.2em] text-gold">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="mt-1 block font-serif text-2xl text-ink">
+                        <span className="mt-1 block font-serif text-xl text-ink sm:text-2xl">
                           {lot.name}
                         </span>
                         {lot.latin ? (

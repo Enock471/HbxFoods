@@ -1,0 +1,26 @@
+# Render Blueprint — https://dashboard.render.com/select-repo?type=blueprint
+# After connect, add secret env vars in the Render dashboard (see README comments below).
+services:
+  - type: web
+    name: hbx-foods
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RESEND_API_KEY
+        sync: false
+      - key: QUOTE_TO_EMAIL
+        sync: false
+      - key: QUOTE_FROM_EMAIL
+        sync: false
+      - key: NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL
+        sync: false
+      - key: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_GOOGLE_MYMAPS_EMBED_URL
+        sync: false

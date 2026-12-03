@@ -20,7 +20,7 @@ export const categoryLotBooks: Partial<Record<string, CategoryLotBook>> = {
         name: "Coriander",
         latin: "Coriandrum sativum",
         forms: ["Whole", "Split", "Ground"],
-        note: "Citrus lift in a seed. Common opening enquiry for grist and kitchen lines.",
+        note: "Citrus lift in a seed. A common opening enquiry for milling and food-manufacturing lines.",
       },
       {
         id: "cumin",
