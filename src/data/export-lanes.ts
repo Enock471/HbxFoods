@@ -6,8 +6,12 @@ export type ExportLaneHub = {
   addressLines: readonly string[];
   phones?: readonly string[];
   detail: string;
+  /** WGS84 — matches `mapQuery` geocode for markers and pan. */
   lat: number;
   lng: number;
+  /** Full address string for Google embed red pin (no API key). */
+  mapQuery: string;
+  mapZoom: number;
 };
 
 export const exportLaneHubs = {
@@ -22,8 +26,11 @@ export const exportLaneHubs = {
     ],
     phones: ["+91 90560-03331", "+91 77175-75257"],
     detail: "Sourcing, grading, and export packing from our Mohali floor.",
-    lat: 30.7046,
-    lng: 76.7179,
+    lat: 30.711306,
+    lng: 76.688869,
+    mapQuery:
+      "Continental Tower, E-237AA, Phase 8B, Industrial Area, Sector 74, Mohali, Punjab 160071, India",
+    mapZoom: 17,
   },
   usa: {
     id: "usa",
@@ -34,8 +41,10 @@ export const exportLaneHubs = {
     phones: ["+1 (541) 395-3999", "+1 (343) 435-7620"],
     detail:
       "North American desk — forwarding and bonded storage with KR Supply Chain.",
-    lat: 44.9237,
-    lng: -123.0431,
+    lat: 44.8784367,
+    lng: -123.0399361,
+    mapQuery: "820 Jackwood St SE, Salem, OR 97306, USA",
+    mapZoom: 17,
   },
   uae: {
     id: "uae",
@@ -44,8 +53,10 @@ export const exportLaneHubs = {
     officeTitle: "United Arab Emirates",
     addressLines: ["Sharjah Media City", "Sharjah, UAE"],
     detail: "Gulf desk — regional coordination and re-export lanes.",
-    lat: 25.3145,
-    lng: 55.5192,
+    lat: 25.2784456,
+    lng: 55.6782898,
+    mapQuery: "Sharjah Media City, Sharjah, United Arab Emirates",
+    mapZoom: 16,
   },
   uk: {
     id: "uk",
@@ -54,8 +65,10 @@ export const exportLaneHubs = {
     officeTitle: "United Kingdom",
     addressLines: ["Stewart Close, Kingsbury", "London NW9 8AJ"],
     detail: "UK desk — warehousing and clearance with KR Supply Chain.",
-    lat: 51.5846,
-    lng: -0.2806,
+    lat: 51.579977,
+    lng: -0.26508,
+    mapQuery: "Stewart Close, Kingsbury, London NW9 8AJ, United Kingdom",
+    mapZoom: 17,
   },
 } as const satisfies Record<string, ExportLaneHub>;
 

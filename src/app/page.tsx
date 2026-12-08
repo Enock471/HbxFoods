@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { CalledByName } from "@/components/home/CalledByName";
+import { KrPartnerHandoff } from "@/components/home/KrPartnerHandoff";
 import { ExportTrust } from "@/components/home/ExportTrust";
 import { HarvestPath } from "@/components/home/HarvestPath";
+import { HeroPreloadLinks } from "@/components/home/HeroPreloadLinks";
 import { HeroSlideshow } from "@/components/home/HeroSlideshow";
 import { HomeJsonLd } from "@/components/home/HomeJsonLd";
 import { ProductRange } from "@/components/home/ProductRange";
@@ -29,9 +31,11 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <HeroPreloadLinks />
       <HomeJsonLd />
       <main className="flex-1">
         <HeroSlideshow />
+        <KrPartnerHandoff />
         <ExportTrust />
         <HarvestPath />
         <ProductRange />

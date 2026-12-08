@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { Reveal } from "@/components/home/Reveal";
 import { AboutSectionImage } from "@/components/about/AboutSectionImage";
-import { FarmLineGlassRegister } from "@/components/about/FarmLineGlassRegister";
+import { FarmLineJourney } from "@/components/about/FarmLineJourney";
 import { ExportLaneMap } from "@/components/about/ExportLaneMap";
 import { StewardshipSection } from "@/components/about/StewardshipSection";
 import { aboutImageSources } from "@/data/about-images";
 import {
   aboutPrologue,
   farmToBuyerStations,
-  krPartnershipCopy,
   krSupplyChain,
 } from "@/data/about";
+import {
+  krAboutExtension,
+  krPartnershipFull,
+} from "@/data/kr-partner";
 import { routes } from "@/lib/routes";
 
 export function AboutPrologue() {
@@ -75,7 +78,7 @@ export function AboutPrologue() {
                   <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-ink-muted">
                     HBX does not dump bulk into anonymous wholesale pools. We
                     keep the grower in the file, the grade on the bag, and the
-                    export docs beside the pallet — so your food-safety team can
+                    export docs beside the pallet so your food-safety team can
                     answer questions without calling three middlemen.
                   </p>
                   <Link
@@ -97,31 +100,35 @@ export function AboutPrologue() {
               </div>
             </Reveal>
 
-            <FarmLineGlassRegister stations={farmToBuyerStations} />
+            <FarmLineJourney stations={farmToBuyerStations} />
           </section>
 
           <StewardshipSection />
 
           <section
+            id="partner-lane"
             aria-labelledby="partner-heading"
-            className="border-b border-line py-16 md:py-20"
+            className="scroll-mt-24 border-b border-line py-16 md:py-20"
           >
             <div className="grid gap-10 lg:grid-cols-[1fr_minmax(0,0.85fr)] lg:items-stretch">
               <Reveal>
                 <p className="font-sans text-xs font-semibold uppercase tracking-[0.32em] text-gold">
-                  {krPartnershipCopy.eyebrow}
+                  {krPartnershipFull.eyebrow}
                 </p>
                 <h2
                   id="partner-heading"
                   className="mt-2 font-serif text-3xl tracking-tight text-ink md:text-4xl"
                 >
-                  {krPartnershipCopy.headline}
+                  {krPartnershipFull.headline}
                 </h2>
+                <p className="mt-3 font-sans text-sm leading-relaxed text-ink-muted">
+                  {krAboutExtension.intro}
+                </p>
                 <p className="mt-4 font-sans text-base leading-relaxed text-ink-muted">
-                  {krPartnershipCopy.lead}
+                  {krPartnershipFull.lead}
                 </p>
                 <ul className="mt-8 space-y-3">
-                  {krPartnershipCopy.bullets.map((bullet) => (
+                  {krPartnershipFull.bullets.map((bullet) => (
                     <li
                       key={bullet}
                       className="flex gap-3 font-sans text-sm leading-relaxed text-ink md:text-base"

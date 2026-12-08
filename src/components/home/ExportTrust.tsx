@@ -35,7 +35,7 @@ export function ExportTrust() {
           </p>
           <p className="mt-3 max-w-2xl font-sans text-base leading-relaxed text-ink-muted md:text-lg">
             HBX supplies spices and grains for distributors, manufacturers, and
-            export buyers. Share your forms, volumes, and destination — we reply
+            export buyers. Share your forms, volumes, and destination; we reply
             with availability and export paperwork.
           </p>
         </Reveal>

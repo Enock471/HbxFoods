@@ -90,7 +90,7 @@ export function ContactDesk({ categorySlug, categoryLabel }: ContactDeskProps) {
           />
         ) : null}
 
-        <div className="grid min-w-0 gap-10 py-8 sm:py-10 md:py-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="grid min-w-0 gap-10 py-8 sm:py-10 md:py-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
           <section
             id="quote-brief"
             aria-labelledby="quote-brief-heading"

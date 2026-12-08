@@ -43,7 +43,7 @@ export function StewardshipSection() {
           </h2>
           <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-ink-muted">
             Anyone can grind hot colour. HBX treats volatile oils, moisture, and
-            cleanliness as numbers you can audit — because a dull cumin lot costs
+            cleanliness as numbers you can audit because a dull cumin lot costs
             more than a cheap quote.
           </p>
         </Reveal>

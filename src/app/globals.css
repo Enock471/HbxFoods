@@ -50,9 +50,17 @@ body {
   overflow-x: clip;
 }
 
+@keyframes kr-dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
 .hero-frame {
   height: 100vh;
   height: 100dvh;
+  height: 100svh;
+  min-height: min(100dvh, 36rem);
 }
 
 .clip-arch {

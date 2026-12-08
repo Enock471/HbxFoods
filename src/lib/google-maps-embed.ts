@@ -1,4 +1,16 @@
-import { defaultGoogleMapsEmbedSrc } from "@/data/export-lanes";
+import {
+  defaultGoogleMapsEmbedSrc,
+  type ExportLaneHub,
+} from "@/data/export-lanes";
+
+/** Satellite embed with Google’s red pin on the office address (no JS API). */
+export function getGoogleMapsEmbedSrcForHub(
+  hub: Pick<ExportLaneHub, "lat" | "lng" | "mapQuery" | "mapZoom">,
+): string {
+  const zoom = hub.mapZoom;
+  const pin = `${hub.lat},${hub.lng}`;
+  return `https://www.google.com/maps?q=${encodeURIComponent(pin)}&z=${zoom}&t=k&hl=en&output=embed`;
+}
 
 export function getGoogleMapsEmbedSrc(): string {
   const raw = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL?.trim();

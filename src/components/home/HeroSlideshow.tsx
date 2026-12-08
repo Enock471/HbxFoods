@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   HERO_FOLD_MS,
   HERO_ZOOM,
+  HERO_ZOOM_HANDOFF,
   HERO_ZOOM_MS,
   heroSlides,
 } from "@/data/heroSlides";
@@ -17,7 +18,7 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 type Direction = 1 | -1;
 
 const foldEase = [0.32, 0.72, 0, 1] as const;
-const fadeEase = [0.22, 1, 0.36, 1] as const;
+const fadeEase = [0.4, 0, 0.2, 1] as const;
 
 export function HeroSlideshow() {
   const reducedMotion = usePrefersReducedMotion();
@@ -59,17 +60,12 @@ export function HeroSlideshow() {
   }, [zoomProgress]);
 
   useEffect(() => {
-    const preload = (slideIndex: number) => {
-      const slide = heroSlides[slideIndex];
-      if (!slide) return;
+    heroSlides.forEach((slide) => {
       const img = new window.Image();
       img.decoding = "async";
       img.src = slide.src;
-    };
-    preload((index + 1) % heroSlides.length);
-    preload((index + 2) % heroSlides.length);
-    if (incoming !== null) preload(incoming);
-  }, [index, incoming]);
+    });
+  }, []);
 
   const beginFold = useCallback(
     (nextIndex: number, dir: Direction) => {
@@ -140,13 +136,12 @@ export function HeroSlideshow() {
       const delta = now - last;
       last = now;
       const next = zoomRef.current + delta / HERO_ZOOM_MS;
-      if (next >= 1) {
-        zoomRef.current = 1;
-        setZoomProgress(1);
+      const progress = Math.min(next, 1);
+      zoomRef.current = progress;
+      setZoomProgress(progress);
+
+      if (progress >= HERO_ZOOM_HANDOFF && incomingRef.current === null) {
         goNext();
-      } else {
-        zoomRef.current = next;
-        setZoomProgress(next);
       }
       frame = requestAnimationFrame(tick);
     };
@@ -200,14 +195,11 @@ export function HeroSlideshow() {
     if (target === null || promotingRef.current) return;
     promotingRef.current = true;
     setIndex(target);
+    setIncoming(null);
     setZoomProgress(0);
     zoomRef.current = 0;
-    requestAnimationFrame(() => {
-      if (incomingRef.current === target) {
-        setIncoming(null);
-      }
-      promotingRef.current = false;
-    });
+    foldScaleRef.current = 1;
+    promotingRef.current = false;
   };
 
   const foldOutRotate = direction > 0 ? -88 : 88;
@@ -215,7 +207,7 @@ export function HeroSlideshow() {
   const foldOriginOut = direction > 0 ? "left center" : "right center";
   const foldOriginIn = direction > 0 ? "right center" : "left center";
 
-  const transitionMs = useFadeTransition ? 650 : HERO_FOLD_MS;
+  const transitionMs = useFadeTransition ? 480 : HERO_FOLD_MS;
 
   return (
     <section
@@ -236,14 +228,14 @@ export function HeroSlideshow() {
         }
       >
         {reducedMotion ? (
-          <AnimatePresence mode="sync" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={heroSlides[index].id}
-              className="absolute inset-0"
+              className="absolute inset-0 bg-ink"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
             >
               <HeroSlideImage slide={heroSlides[index]} priority scale={1} />
             </motion.div>
@@ -258,9 +250,9 @@ export function HeroSlideshow() {
           <>
             <motion.div
               key={`out-fade-${foldId}-${heroSlides[index].id}`}
-              className="absolute inset-0 z-[1]"
-              initial={{ opacity: 1, scale: foldScaleRef.current }}
-              animate={{ opacity: 0, scale: foldScaleRef.current * 1.02 }}
+              className="absolute inset-0 z-[1] bg-ink"
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 0 }}
               transition={{
                 duration: transitionMs / 1000,
                 ease: fadeEase,
@@ -273,9 +265,9 @@ export function HeroSlideshow() {
             </motion.div>
             <motion.div
               key={`in-fade-${foldId}-${heroSlides[incoming].id}`}
-              className="absolute inset-0 z-[2]"
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
+              className="absolute inset-0 z-[2] bg-ink"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{
                 duration: transitionMs / 1000,
                 ease: fadeEase,
@@ -289,12 +281,12 @@ export function HeroSlideshow() {
           <>
             <motion.div
               key={`out-${foldId}-${heroSlides[index].id}`}
-              className="absolute inset-0 z-[1] [transform-style:preserve-3d]"
+              className="absolute inset-0 z-[1] bg-ink [transform-style:preserve-3d] [backface-visibility:hidden]"
               style={{ transformOrigin: foldOriginOut }}
               initial={{ rotateY: 0, opacity: 1 }}
               animate={{
                 rotateY: foldOutRotate,
-                opacity: 0.12,
+                opacity: 0,
               }}
               transition={{
                 duration: transitionMs / 1000,
@@ -302,17 +294,13 @@ export function HeroSlideshow() {
               }}
             >
               <HeroSlideImage slide={heroSlides[index]} scale={foldScaleRef.current} />
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/55 via-transparent to-canvas/10"
-              />
             </motion.div>
 
             <motion.div
               key={`in-${foldId}-${heroSlides[incoming].id}`}
-              className="absolute inset-0 z-[2] [transform-style:preserve-3d]"
+              className="absolute inset-0 z-[2] bg-ink [transform-style:preserve-3d] [backface-visibility:hidden]"
               style={{ transformOrigin: foldOriginIn }}
-              initial={{ rotateY: foldInFrom, opacity: 0.35 }}
+              initial={{ rotateY: foldInFrom, opacity: 0 }}
               animate={{ rotateY: 0, opacity: 1 }}
               transition={{
                 duration: transitionMs / 1000,
@@ -343,7 +331,7 @@ export function HeroSlideshow() {
           From India to the World
         </h1>
         <p className="mt-5 max-w-md font-sans text-base leading-relaxed text-canvas md:text-lg">
-          Premium spices, blends and grains — sourced, graded, and prepared for
+          Premium spices, blends and grains sourced, graded, and prepared for
           export and wholesale supply.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -422,7 +410,7 @@ function HeroSlideImage({
   scale: number;
 }) {
   return (
-    <div className="absolute inset-0 overflow-hidden">
+    <div className="absolute inset-0 overflow-hidden bg-ink">
       <div
         className="absolute inset-0 origin-center will-change-transform"
         style={{ transform: `scale(${scale})` }}
@@ -432,9 +420,10 @@ function HeroSlideImage({
           alt={slide.alt}
           fill
           sizes="100vw"
+          quality={82}
           priority={priority}
-          fetchPriority={priority ? "high" : undefined}
-          className="object-cover [filter:contrast(1.05)_saturate(1.1)]"
+          fetchPriority={priority ? "high" : "auto"}
+          className="object-cover object-center"
         />
       </div>
     </div>

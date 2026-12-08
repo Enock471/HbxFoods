@@ -3,6 +3,10 @@
 import dynamic from "next/dynamic";
 import { ExportLaneDeskChips } from "@/components/about/ExportLaneDeskChips";
 import { ExportLaneMapEmbed } from "@/components/about/ExportLaneMapEmbed";
+import {
+  exportLaneHubList,
+  exportLaneHubs,
+} from "@/data/export-lanes";
 import { getGoogleMapsApiKey } from "@/lib/google-maps-api";
 import { getGoogleMyMapsEmbedSrc } from "@/lib/google-maps-embed";
 
@@ -51,21 +55,25 @@ export function ExportLaneMapCanvas({
   }
 
   const myMapsSrc = getGoogleMyMapsEmbedSrc();
+  const selectedHub =
+    exportLaneHubList.find((hub) => hub.id === selectedId) ??
+    exportLaneHubs.india;
 
   return (
     <div className="flex h-full min-h-0 w-full flex-col">
       <div className="min-h-0 flex-1">
         {mode === "my-maps" && myMapsSrc ? (
           <iframe
-            title="HBX Foods — export lanes (Google My Maps)"
-            src={myMapsSrc}
+            key={selectedHub.id}
+            title={`HBX Foods — export lanes — ${selectedHub.label}`}
+            src={`${myMapsSrc}${myMapsSrc.includes("?") ? "&" : "?"}ll=${selectedHub.lat},${selectedHub.lng}`}
             className="export-lane-map-surface h-full w-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
         ) : (
-          <ExportLaneMapEmbed />
+          <ExportLaneMapEmbed hub={selectedHub} />
         )}
       </div>
       <ExportLaneDeskChips
@@ -86,5 +94,5 @@ export function exportLaneMapModeHint(mode: ExportLaneMapMode): string {
   if (mode === "my-maps") {
     return "Routes are drawn inside Google My Maps and move with the map. Tap a desk below for office details.";
   }
-  return "Plain embed map (no billing). For gold lanes that stay on each country while you pan, add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to .env — same satellite as this embed.";
+  return "Tap Mohali, UK, USA, or UAE — the map recentres on that office. For gold arc lanes while you pan, add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to .env.";
 }

@@ -44,10 +44,12 @@ export const heroSlides: HeroSlide[] = [
   },
 ];
 
-/** Ken Burns zoom segment — fold starts when zoom reaches max. */
-export const HERO_ZOOM_MS = 4800;
-/** Paper-fold turn to the next slide (ms). */
-export const HERO_FOLD_MS = 1200;
+/** Ken Burns zoom segment — fold handoff begins slightly before full zoom (see slideshow). */
+export const HERO_ZOOM_MS = 4200;
+/** Ken Burns peak; transition starts near this progress for no pause between zoom and slide change. */
+export const HERO_ZOOM_HANDOFF = 0.9;
+/** Paper-fold / crossfade (ms). */
+export const HERO_FOLD_MS = 880;
 /** Full time per slide (zoom + fold). */
 export const HERO_INTERVAL_MS = HERO_ZOOM_MS + HERO_FOLD_MS;
 export const HERO_ZOOM = 1.08;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getCategoryLotBook } from "@/data/category-lots";
 import {
   getCategoryBySlug,
@@ -94,6 +94,14 @@ export function QuoteBriefForm({
     setError(null);
   }
 
+  useEffect(() => {
+    if (!categorySlug || lots.length === 0) return;
+    if (!lots.some((lot) => lot.id === lotId)) {
+      setLotId(lots[0]?.id ?? "");
+      setProductSpecific("");
+    }
+  }, [categorySlug, lotId, lots]);
+
   const filledCount = useMemo(
     () =>
       requiredKeys.filter((key) => String(fields[key]).trim().length > 0).length,
@@ -180,7 +188,7 @@ export function QuoteBriefForm({
         noValidate
         className="px-5 py-6 md:px-8 md:py-8"
       >
-        <div className="flex flex-col gap-4 border-b border-dashed border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-dashed border-line pb-6 sm:gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-gold">
               Quote brief
@@ -189,12 +197,18 @@ export function QuoteBriefForm({
               Enquiry docket
             </p>
           </div>
-          <p className="font-sans text-xs text-ink-muted">
+          <p className="font-sans text-xs leading-relaxed text-ink-muted">
             <span className="font-semibold tabular-nums text-gold">
               {filledCount}/{requiredKeys.length}
             </span>{" "}
-            required lines inked · To{" "}
-            <span className="text-ink">{quoteInboxEmailDisplay}</span>
+            required lines inked
+            <span className="mt-1 block sm:mt-0 sm:inline">
+              <span className="hidden sm:inline"> · </span>
+              To{" "}
+              <span className="break-all text-ink sm:break-normal">
+                {quoteInboxEmailDisplay}
+              </span>
+            </span>
           </p>
         </div>
 
@@ -210,8 +224,10 @@ export function QuoteBriefForm({
             role="status"
           >
             <p className="font-sans text-sm leading-relaxed text-ink">
-              Thank you — we received your quote brief at {quoteInboxEmailDisplay}.
-              We will reply to the email you provided.
+              Thank you — your quote brief was sent to {quoteInboxEmailDisplay}.
+              We will reply to the email you provided. If nothing arrives in a
+              few minutes, check spam or quarantine (some GoDaddy filters hold
+              automated mail).
             </p>
             <button
               type="button"

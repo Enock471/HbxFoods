@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import { contactInfo } from "@/data/contact";
 import {
+  formatQuoteBriefEmailHtml,
   formatQuoteBriefEmailText,
   quoteBriefSubject,
   validateQuoteBrief,
@@ -8,14 +9,15 @@ import {
 } from "@/lib/quote-form";
 
 function quoteToAddresses(): string[] {
-  const fromEnv = process.env.QUOTE_TO_EMAIL;
-  if (fromEnv?.trim()) {
-    return fromEnv
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
-  }
-  return [...contactInfo.emails];
+  const required = [...contactInfo.emails];
+  const fromEnv = process.env.QUOTE_TO_EMAIL?.trim();
+  if (!fromEnv) return required;
+
+  const extra = fromEnv
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return [...new Set([...required, ...extra])];
 }
 
 function quoteFromAddress(): string {
@@ -23,6 +25,10 @@ function quoteFromAddress(): string {
     process.env.QUOTE_FROM_EMAIL?.trim() ??
     "HBX Foods <onboarding@resend.dev>"
   );
+}
+
+function fromUsesResendSandbox(from: string): boolean {
+  return from.includes("onboarding@resend.dev");
 }
 
 export async function POST(request: Request) {
@@ -66,16 +72,25 @@ export async function POST(request: Request) {
     );
   }
 
+  const from = quoteFromAddress();
+  if (fromUsesResendSandbox(from)) {
+    console.warn(
+      "[api/quote] QUOTE_FROM_EMAIL uses Resend sandbox (onboarding@resend.dev). " +
+        "Verify hbxfoods.com in Resend and set QUOTE_FROM_EMAIL to that domain so mail reaches info@hbxfoods.com.",
+    );
+  }
+
   const resend = new Resend(apiKey);
   const to = quoteToAddresses();
   const replyTo = fields.email.trim();
 
-  const { error } = await resend.emails.send({
-    from: quoteFromAddress(),
+  const { data, error } = await resend.emails.send({
+    from,
     to,
     replyTo,
     subject: quoteBriefSubject(fields),
     text: formatQuoteBriefEmailText(fields),
+    html: formatQuoteBriefEmailHtml(fields),
   });
 
   if (error) {
@@ -85,6 +100,16 @@ export async function POST(request: Request) {
       { status: 502 },
     );
   }
+
+  if (!data?.id) {
+    console.error("[api/quote] Resend returned no message id");
+    return Response.json(
+      { ok: false, error: "We could not confirm delivery. Please email info@hbxfoods.com directly." },
+      { status: 502 },
+    );
+  }
+
+  console.info("[api/quote] sent", { id: data.id, to });
 
   return Response.json({ ok: true });
 }

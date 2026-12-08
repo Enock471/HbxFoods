@@ -3,6 +3,7 @@ export const routes = {
   products: "/products",
   productCategory: (slug: string) => `/products/${slug}`,
   about: "/about",
+  aboutPartnerLane: "/about#partner-lane",
   quoteBrief: "/contact#quote-brief",
   contact: "/contact",
 } as const;

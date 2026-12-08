@@ -7,8 +7,11 @@ import {
   Marker,
   Polyline,
   useApiIsLoaded,
+  useMap,
 } from "@vis.gl/react-google-maps";
+import { useEffect } from "react";
 import {
+  exportLaneHubList,
   exportLaneHubs,
   exportLaneMapView,
 } from "@/data/export-lanes";
@@ -52,6 +55,19 @@ function laneLit(
   return focus === india.id || focus === destId;
 }
 
+function ExportLaneMapFocus({ selectedId }: { selectedId: string }) {
+  const map = useMap("hbx-export-lanes");
+  useEffect(() => {
+    if (!map) return;
+    const hub =
+      exportLaneHubList.find((item) => item.id === selectedId) ??
+      exportLaneHubs.india;
+    map.panTo({ lat: hub.lat, lng: hub.lng });
+    map.setZoom(hub.mapZoom);
+  }, [map, selectedId]);
+  return null;
+}
+
 function ExportLaneMapGoogleMarkers({
   highlightId,
   selectedId,
@@ -80,25 +96,34 @@ function ExportLaneMapGoogleMarkers({
       })}
 
       {hubList.map((hub) => {
-        const active =
-          highlightId === hub.id || selectedId === hub.id;
+        const selected = selectedId === hub.id;
+        const highlighted = highlightId === hub.id;
+        const active = highlighted || selected;
         return (
           <Marker
             key={hub.id}
             position={{ lat: hub.lat, lng: hub.lng }}
             title={`${hub.label} — ${hub.region}`}
-            icon={{
-              url: exportLaneMarkerIconUrl(active),
-              scaledSize: new google.maps.Size(48, 56),
-              anchor: new google.maps.Point(24, 22),
-            }}
-            label={{
-              text: hub.label.toUpperCase(),
-              color: "#f8f5f0",
-              fontSize: "10px",
-              fontWeight: "700",
-            }}
-            zIndex={active ? 12 : 10}
+            icon={
+              selected
+                ? undefined
+                : {
+                    url: exportLaneMarkerIconUrl(active),
+                    scaledSize: new google.maps.Size(48, 56),
+                    anchor: new google.maps.Point(24, 22),
+                  }
+            }
+            label={
+              selected
+                ? undefined
+                : {
+                    text: hub.label.toUpperCase(),
+                    color: "#f8f5f0",
+                    fontSize: "10px",
+                    fontWeight: "700",
+                  }
+            }
+            zIndex={selected ? 20 : active ? 12 : 10}
             onMouseOver={() => onHubHover(hub.id)}
             onMouseOut={() => onHubHover(null)}
             onClick={() => onHubSelect(hub.id)}
@@ -146,6 +171,7 @@ export function ExportLaneMapGoogle({
         }}
         reuseMaps
       >
+        <ExportLaneMapFocus selectedId={selectedId} />
         <ExportLaneMapGoogleMarkers
           highlightId={highlightId}
           selectedId={selectedId}
